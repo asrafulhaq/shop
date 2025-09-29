@@ -7,66 +7,7 @@
       <div class="container">
         <div class="row">
           <div class="col-md-3 hidden-sm hidden-xs">
-            <div class="sidebar">
-              <div class="widget">
-                <h6 class="upper">Categories</h6>
-                <ul class="nav">
-                  <li><a href="#">Beauty</a>
-                  </li>
-                  <li><a href="#">Blazers</a>
-                  </li>
-                  <li><a href="#">Bags</a>
-                  </li>
-                  <li><a href="#">Jeans</a>
-                  </li>
-                  <li><a href="#">Shorts</a>
-                  </li>
-                  <li><a href="#">Dresses</a>
-                  </li>
-                </ul>
-              </div>
-              <!-- end of widget        -->
-              <div class="widget">
-                <h6 class="upper">Trending Products</h6>
-                <ul class="nav product-list">
-                  <li>
-                    <div class="product-thumbnail">
-                      <img src="images/shop/2.jpg" alt="">
-                    </div>
-                    <div class="product-summary"><a href="#">Premium Suit Blazer</a><span>$199.99</span>
-                    </div>
-                  </li>
-                  <li>
-                    <div class="product-thumbnail">
-                      <img src="images/shop/3.jpg" alt="">
-                    </div>
-                    <div class="product-summary"><a href="#">Vintage Sweatshirt</a><span>$199.99</span>
-                    </div>
-                  </li>
-                  <li>
-                    <div class="product-thumbnail">
-                      <img src="images/shop/5.jpg" alt="">
-                    </div>
-                    <div class="product-summary"><a href="#">Reiss Vara Blazer</a><span>$199.99</span>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-              <!-- end of widget          -->
-              <div class="widget">
-                <h6 class="upper">Search Shop</h6>
-                <form>
-                  <input type="text" placeholder="Search.." class="form-control">
-                </form>
-              </div>
-              <!-- end of widget        -->
-              <div class="widget">
-                <h6 class="upper">Popular Tags</h6>
-                <div class="tags clearfix"><a href="#">Hipster</a><a href="#">Fashion</a><a href="#">Shirt</a><a href="#">Modern</a><a href="#">Vintage</a>
-                </div>
-              </div>
-              <!-- end of widget      -->
-            </div>
+           @include('layouts.components.shop-sidebar')
             <!-- end of sidebar-->
           </div>
           <div class="col-md-9">
@@ -90,150 +31,36 @@
             </div>
             <div class="container-fluid">
               <div class="row">
-                <div class="col-md-4 col-sm-6">
+
+                @foreach ($products as $item)
+                  <div class="col-md-4 col-sm-6">
                   <div class="shop-product">
                     <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/1.jpg" alt="">
+                      <a href="{{ url('/shop/' . $item -> slug) }}">
+                        <img src="{{ URL::to('media/product/' . $item -> gallery[0] -> file_name) }}" alt="">
                       </a>
                       <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
                       </div>
                     </div>
                     <div class="product-info">
-                      <h4 class="upper"><a href="#">Premium Notch Blazer</a></h4><span>$79.99</span>
+                      <h4 class="upper"><a href="#">{{ $item -> name }}</a> </h4>
+                        
+                      @if($item -> sale_price) 
+                        <span style="text-decoration: line-through;">{{ $item -> regular_price }} BDT</span> 
+                        <span>{{ $item -> sale_price }} BDT</span> 
+                      @else 
+                        <span>{{ $item -> regular_price }} BDT</span> 
+                      @endif
+
+
                       <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/2.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Premium Suit Blazer</a></h4><span>$199.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/3.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Vintage Sweatshirt</a></h4><span>$99.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/4.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Longline Jersey Jacket</a></h4><span>$19.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/5.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Tailored Blazer</a></h4><span>$119.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/6.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Overcoat In Camel</a></h4><span>$99.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/7.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Jacket with Fringe</a></h4><span>$35.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/8.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Notch Blazer in Longline</a></h4><span>$135.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                  <div class="shop-product">
-                    <div class="product-thumb">
-                      <a href="#">
-                        <img src="images/shop/9.jpg" alt="">
-                      </a>
-                      <div class="product-overlay"><a href="#" class="btn btn-color-out btn-sm">Add To Cart<i class="ti-bag"></i></a>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <h4 class="upper"><a href="#">Waistcoat In Navy</a></h4><span>$299.99</span>
-                      <div class="save-product"><a href="#"><i class="icon-heart"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                @endforeach
+               
+
               </div>
               <!-- end of row-->
               <ul class="pagination">

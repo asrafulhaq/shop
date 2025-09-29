@@ -52,7 +52,7 @@ class BrandController extends Controller
 
 
         // return back
-        return back();
+        return back() -> with('success', "Brand created successful");
     }
 
     /**
@@ -84,6 +84,19 @@ class BrandController extends Controller
      */
     public function destroy(Brand $brand)
     {
-        //
+
+        if ( $brand ){
+
+            // brand logo unlink 
+            unlink( "media/brands/" . $brand -> logo);
+
+            Brand::destroy($brand -> id);
+        }else {
+            return back() -> with('error', "Brand Not Found");
+        }
+
+        return back() -> with('success', "Brand Deleted Successful");
+
+
     }
 }

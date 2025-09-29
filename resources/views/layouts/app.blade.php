@@ -27,7 +27,7 @@
 
   <body>
     
-    @include('layouts.components.loader')
+    {{-- @include('layouts.components.loader') --}}
     @include('layouts.components.menu')
     @include('layouts.components.hero')
 

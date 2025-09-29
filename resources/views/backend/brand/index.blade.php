@@ -13,6 +13,8 @@
             <h2>All Brands</h2>
             <a class="btn btn-sm btn-primary" href="{{ route('brand.create') }}">Create Brand</a>
             <hr>
+
+            @include('layouts.components.message')
             <table class="table">
                 <thead>
                     <th>#</th>
@@ -30,11 +32,17 @@
                         <td>{{ $item -> name }}</td>
                         <td>{{ $item -> slug }}</td>
                         <td><img style="height:50px;" src="{{ URL::to('media/brands/' . $item -> logo) }}" alt=""></td>
-                        <td>1 min ago</td>
+                        <td>{{ \Carbon\Carbon::parse($item -> created_at) -> diffForHumans() }}</td>
                         <td>
                             <a class="" href=""><i class="ti-eye"></i></a>
                             <a class="" href=""><i class="icon-pencil"></i></a>
-                            <a class="" href=""><i class="ti-trash"></i></a>
+                            
+
+                            <form action="{{ route('brand.destroy', $item -> id ) }}" method="POST">
+                              @csrf 
+                              @method('DELETE') 
+                              <button type="submit"><i class="ti-trash"></i></button>
+                            </form>
                         </td>
                     </tr>
                     @endforeach

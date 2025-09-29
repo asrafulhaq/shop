@@ -56,9 +56,11 @@ abstract class Controller
         }
 
 
-    /**
-     * Time ago 
-     */
+    
+
+
+
+
     protected function timeAgo($timestamp){
   
     // Convert to integer if it's a string timestamp

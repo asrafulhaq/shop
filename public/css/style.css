@@ -4885,3 +4885,8 @@ footer.dark p {
     transform: scale(1);
   }
 }
+
+
+.product-thumb {
+  height: 258px;
+}

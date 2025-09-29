@@ -14,6 +14,8 @@
             <a class="btn btn-sm btn-primary" href="{{ route('brand.index') }}">Back</a>
             <hr>
 
+            @include('layouts.components.message')
+
             <form action="{{ route('brand.store') }}" method="POST" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:10px;">
                 @csrf
                 <input class="form-control" type="text" name="name" placeholder="Name">
